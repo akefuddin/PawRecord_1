@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PawRecord – Pet Care</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html">🐾 PawRecord</a>
+  <input type="checkbox" id="nt"><label for="nt" class="burger">☰</label>
+  <div class="links">
+    <a href="login.php">Patient Login</a>
+    <a href="register.php">Register</a>
+    <a href="admin/login.php">Admin Login</a>
+  </div>
+</nav>
+<main>
+<div class="hero">
+  <h1>Pet care, booked in minutes</h1>
+  <p>Vaccination records, checkup bookings and easy UPI payments – all in one place.<br>
+     Open Mon–Sat, 9 AM – 5 PM.</p>
+  <a class="btn" href="login.php">Patient Login</a>
+  <a class="btn alt" href="register.php">New? Register</a>
+  <a class="btn alt" href="admin/login.php">Admin Login</a>
+</div>
+<div class="features">
+  <div class="feature"><div class="ico">💉</div><h3>Vaccination records</h3><p>Every vaccine stored safely, with next-due dates and overdue alerts.</p></div>
+  <div class="feature"><div class="ico">📅</div><h3>Easy booking</h3><p>Pick a service, see free time slots and get a printable appointment slip.</p></div>
+  <div class="feature"><div class="ico">📲</div><h3>UPI payments</h3><p>Scan the QR code to pay. Cancel any time and get a refund as per policy.</p></div>
+</div>
+</main>
+<footer>🐾 PawRecord · Pet care made simple · &copy; <span id="yr">2026</span></footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+<script src="js/app.js"></script>
+</body>
+</html>
