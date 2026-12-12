@@ -1,19 +1,24 @@
-<?php require 'includes/db.php'; include 'includes/header.php'; ?>
-<div class="hero">
-  <h1>Pet care, booked in minutes</h1>
-  <p>Vaccination records, checkup bookings and easy UPI payments – all in one place.<br>
-     Open Mon–Sat, <?= date('g A', strtotime(OPEN_TIME)) ?> – <?= date('g A', strtotime(CLOSE_TIME)) ?>.</p>
-  <?php if (empty($_SESSION['uid'])): ?>
-    <a class="btn" href="login.php">Patient Login</a>
-    <a class="btn alt" href="register.php">New? Register</a>
-    <a class="btn alt" href="admin/login.php">Admin Login</a>
-  <?php else: ?>
-    <a class="btn" href="<?= is_admin() ? 'admin/schedule.php' : 'dashboard.php' ?>">Go to Dashboard</a>
-  <?php endif; ?>
-</div>
-<div class="features">
-  <div class="feature"><div class="ico">💉</div><h3>Vaccination records</h3><p>Every vaccine stored safely, with next-due dates and overdue alerts.</p></div>
-  <div class="feature"><div class="ico">📅</div><h3>Easy booking</h3><p>Pick a service, see free time slots and get a printable appointment slip.</p></div>
-  <div class="feature"><div class="ico">📲</div><h3>UPI payments</h3><p>Scan the QR code to pay. Cancel any time and get a refund as per policy.</p></div>
-</div>
-<?php include 'includes/footer.php'; ?>
+<?php
+require '../includes/db.php'; require_admin();
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && $_POST['id'] != $_SESSION['uid']) {
+    $pdo->prepare('DELETE FROM users WHERE id = ?')->execute([$_POST['id']]);
+}
+$users = $pdo->query('SELECT u.*, (SELECT COUNT(*) FROM pets p WHERE p.owner_id = u.id) AS pet_count FROM users u ORDER BY u.id')->fetchAll();
+include '../includes/header.php';
+?>
+<h2>Users</h2>
+<table>
+  <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Pets</th><th></th></tr>
+  <?php foreach ($users as $u): ?>
+  <tr>
+    <td><?= $u['id'] ?></td><td><b><?= h($u['name']) ?></b></td><td><?= h($u['email']) ?></td>
+    <td><span class="badge <?= $u['role'] === 'admin' ? 'b-verifying' : 'b-confirmed' ?>"><?= h($u['role']) ?></span></td><td><?= $u['pet_count'] ?></td>
+    <td><?php if ($u['id'] != $_SESSION['uid']): ?>
+      <form method="post" class="inline" onsubmit="return confirm('Delete this user and all their pets?');">
+        <input type="hidden" name="id" value="<?= $u['id'] ?>">
+        <button class="danger small" type="submit">Delete</button>
+      </form><?php endif; ?></td>
+  </tr>
+  <?php endforeach; ?>
+</table>
+<?php include '../includes/footer.php'; ?>
